@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación de Edad</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f2f5;
+            padding-top: 100px;
+        }
+        .contenedor {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 80px;
+            text-align: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #0073b1;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        button:hover {
+            background-color: #005582;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>------ INGRESA TU EDAD ------</h2>
+        <input type="number" id="edadInput" placeholder="Ej. 18" min="0">
+        <button onclick="verificarEdad()">Ingresar</button>
+    </div>
+
+    <script>
+        function verificarEdad() {
+            // Obtenemos el valor que puso el usuario
+            var edad = document.getElementById("edadInput").value;
+
+            // Verificamos que no esté vacío
+            if (edad === "") {
+                alert("Por favor, pon un número.");
+                return;
+            }
+
+            // Convertimos a número entero
+            edad = parseInt(edad);
+
+            if (edad >= 18) {
+                alert("Eres mayor de edad. Al mundo laboral...");
+                // Redirige a LinkedIn
+                window.location.href = "https://www.linkedin.com";
+            } else {
+                alert("Eres menor de edad. Abriendo Cocomelon para ti...");
+                // Redirige a Cocomelon
+                window.location.href = "https://youtu.be/0D_-pW_GgvI?feature=shared";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
